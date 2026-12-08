@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Navigation Menu</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      color: #172033;
+      background: linear-gradient(135deg, #fff1d6 0%, #f5e6ff 48%, #dff4ff 100%);
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding-top: 76px;
+      background: linear-gradient(135deg, #fff1d6 0%, #f5e6ff 48%, #dff4ff 100%);
+      background-attachment: fixed;
+    }
+
+    .site-nav {
+      position: fixed;
+      z-index: 10;
+      inset: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      min-height: 76px;
+      padding: 0 clamp(1.25rem, 6vw, 5rem);
+      color: #fff;
+      background: linear-gradient(110deg, #6d28d9, #2563eb 55%, #0891b2);
+      box-shadow: 0 2px 12px rgb(22 35 74 / 14%);
+      transition: background-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .site-nav.is-scrolled {
+      background: #be185d;
+      box-shadow: 0 5px 18px rgb(82 34 145 / 28%);
+    }
+
+    .brand {
+      color: inherit;
+      font-size: 1.1rem;
+      font-weight: 750;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.25rem, 2vw, 1.25rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.5rem;
+      color: inherit;
+      font-size: 0.95rem;
+      font-weight: 550;
+      text-decoration: none;
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: #19244a;
+      background: #dce7ff;
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    main {
+      width: min(100% - 2.5rem, 900px);
+      margin: 0 auto;
+    }
+
+    section {
+      display: grid;
+      align-content: center;
+      min-height: 72vh;
+      margin: 2rem 0;
+      padding: clamp(2rem, 6vw, 4rem);
+      border: 1px solid rgb(255 255 255 / 75%);
+      border-radius: 1.5rem;
+      box-shadow: 0 16px 40px rgb(64 45 100 / 12%);
+      scroll-margin-top: 76px;
+    }
+
+    section:nth-child(1) {
+      background: linear-gradient(135deg, #fff7ad, #ffd6a5 58%, #ffadad);
+    }
+
+    section:nth-child(2) {
+      background: linear-gradient(135deg, #caffbf, #9bf6ff 58%, #a0c4ff);
+    }
+
+    section:nth-child(3) {
+      background: linear-gradient(135deg, #ffd6ff, #e7c6ff 55%, #c8b6ff);
+    }
+
+    section:nth-child(4) {
+      background: linear-gradient(135deg, #bde0fe, #a2d2ff 55%, #caffbf);
+    }
+
+    h1,
+    h2 {
+      margin: 0 0 1rem;
+      color: #39206f;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+    }
+
+    p {
+      max-width: 62ch;
+      margin: 0;
+      color: #3e3854;
+      font-size: 1.1rem;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 560px) {
+      .site-nav {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.35rem;
+        padding: 0.75rem 1rem;
+      }
+
+      body {
+        padding-top: 100px;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+      }
+
+      .nav-links a {
+        padding: 0.45rem 0.55rem;
+        font-size: 0.85rem;
+      }
+
+      section {
+        scroll-margin-top: 100px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="#home">Northstar</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="home" aria-labelledby="home-title">
+      <div>
+        <h1 id="home-title">A menu that moves with you.</h1>
+        <p>Scroll the page to see the navigation change color, or hover over a link to highlight it. The fixed menu stays visible as you explore.</p>
+      </div>
+    </section>
+    <section id="about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">About</h2>
+        <p>This responsive navigation uses a fixed position, clear hover and keyboard-focus states, and smooth anchor links to each page section.</p>
+      </div>
+    </section>
+    <section id="services" aria-labelledby="services-title">
+      <div>
+        <h2 id="services-title">Services</h2>
+        <p>The bar darkens after you scroll, making the interaction visible while keeping the menu readable against the content.</p>
+      </div>
+    </section>
+    <section id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Contact</h2>
+        <p>Use the menu links at any time to jump between sections. On smaller screens, the navigation rearranges to fit.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const navigation = document.querySelector(".site-nav");
+
+    function updateNavigationOnScroll() {
+      navigation.classList.toggle("is-scrolled", window.scrollY > 24);
+    }
+
+    window.addEventListener("scroll", updateNavigationOnScroll, { passive: true });
+    updateNavigationOnScroll();
+  </script>
+</body>
+</html>
